@@ -27,6 +27,15 @@ cp .env.example .env        # set ADMIN_USER / ADMIN_PASS
 
 Pick an environment with `TEST_ENV=staging npm test`.
 
+## CI (GitHub Actions)
+
+[`.github/workflows/playwright.yml`](.github/workflows/playwright.yml) runs on every push and pull request to `main`. You can also start it by hand from the Actions tab and pick a suite: `default`, `smoke` or `cross-browser`.
+
+1. In the GitHub repo, open **Settings → Secrets and variables → Actions** and add the repository secrets `ADMIN_USER` and `ADMIN_PASS`.
+2. Push. The HTML report is uploaded as the `playwright-report` artifact. On failure, traces and JUnit XML are uploaded as `test-results`.
+
+On CI, failed tests are retried twice and run with 2 workers (see `playwright.config.js`).
+
 ## Layout
 
 ```
